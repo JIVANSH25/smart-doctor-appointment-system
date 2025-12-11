@@ -1,0 +1,32 @@
+{
+  "name": "doctor-appointment-backend",
+  "version": "1.0.0",
+  "description": "Smart Doctor Appointment System",
+  "main": "dist/app.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/app.js",
+    "dev": "nodemon --exec ts-node src/app.ts",
+    "vercel-build": "npm run build && npm run copy-frontend",
+    "copy-frontend": "mkdir -p ../frontend-build && cp -r ../frontend/build/* ../frontend-build/ 2>/dev/null || echo 'Frontend build not found, skipping'",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "pg": "^8.11.3"
+  },
+  "devDependencies": {
+    "@types/cors": "^2.8.13",
+    "@types/express": "^4.17.17",
+    "@types/node": "^20.5.9",
+    "@types/pg": "^8.16.0",
+    "nodemon": "^3.0.1",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.2.2"
+  }
+}
